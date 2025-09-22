@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Timetable | AI & ML</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Timetable</h1>
+    <h2>Update the periods and faculty, then press Save</h2>
+    <div style="margin-bottom: 18px;">
+      <label for="day-select"><b>Select Day:</b></label>
+      <select id="day-select">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+      </select>
+    </div>
+    <form id="edit-form">
+      <table id="edit-table">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Time</th>
+            <th>Subject</th>
+            <th>Faculty</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+      <div class="edit-btn-row">
+        <button type="button" class="edit-btn" id="save-btn">Save Changes</button>
+        <button type="button" class="edit-btn" onclick="window.location.href='index.html'">Back</button>
+      </div>
+    </form>
+  </div>
+<script>
+const timetable = {
+  "Monday": [
+    { period: 1, time: "9:00-9:50", subject: "Data Structures and Algorithms", faculty: "Mrs. V. Vandhana" },
+    { period: 2, time: "9:50-10:40", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 3, time: "10:55-11:45", subject: "Digital Principles and Computer Organization", faculty: "Mr. T. Kailasapathi" },
+    { period: 4, time: "11:45-12:35", subject: "Placement Activity", faculty: "-" },
+    { period: 5, time: "1:20-2:15", subject: "Data Science Laboratory", faculty: "Mrs. R. Selvanayaki" },
+    { period: 6, time: "2:15-3:05", subject: "Placement", faculty: "Mr. M . Abhishek" },
+    { period: 7, time: "3:20-4:05", subject: "Professional Development", faculty: "Mrs. J. Angeline Sheela" }
+  ],
+  "Tuesday": [
+    { period: 1, time: "9:00-9:50", subject: "Foundations of Data Science", faculty: "Mrs. R. Selvanayaki" },
+    { period: 2, time: "9:50-10:40", subject: "Object Oriented Programming", faculty: "Ms. K. Anupriya" },
+    { period: 3, time: "10:55-11:45", subject: "Foundations of Data Science", faculty: "Mrs. R. Selvanayaki" },
+    { period: 4, time: "11:45-12:35", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 5, time: "1:20-2:15", subject: "Data Structures and Algorithms Laboratory", faculty: "Mrs. V. Vandhana" },
+    { period: 6, time: "2:15-3:05", subject: "", faculty: "" },
+    { period: 7, time: "3:20-4:05", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 8, time: "4:05-4:45", subject: "Tutor Ward Meeting", faculty: "Mrs. V. Vandhana" }
+  ],
+  "Wednesday": [
+    { period: 1, time: "9:00-9:50", subject: "Data Structures and Algorithms", faculty: "Mrs. V. Vandhana" },
+    { period: 2, time: "9:50-10:40", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 3, time: "10:55-11:45", subject: "Object Oriented Programming", faculty: "Ms. K. Anupriya" },
+    { period: 4, time: "11:45-12:35", subject: "Data Structures and Algorithms", faculty: "Mrs. V. Vandhana" },
+    { period: 5, time: "1:20-2:15", subject: "Foundations of Data Science", faculty: "Mrs. R. Selvanayaki" },
+    { period: 6, time: "2:15-3:05", subject: "Object Oriented Programming Laboratory", faculty: "Ms. K. Anupriya" },
+    { period: 7, time: "3:20-4:05", subject: "Object Oriented Programming Laboratory", faculty: "Ms. K. Anupriya" }
+  ],
+  "Thursday": [
+    { period: 1, time: "9:00-9:50", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 2, time: "9:50-10:40", subject: "Foundations of Data Science", faculty: "Mrs. R. Selvanayaki" },
+    { period: 3, time: "10:55-11:45", subject: "Object Oriented Programming", faculty: "Ms. K. Anupriya" },
+    { period: 4, time: "11:45-12:35", subject: "Library", faculty: "-" },
+    { period: 5, time: "1:20-2:15", subject: "Digital Principles and Computer Organization Laboratory", faculty: "Mr. T. Kailasapathi" },
+    { period: 6, time: "2:15-3:05", subject: "Digital Principles and Computer Organization Laboratory", faculty: "Mr. T. Kailasapathi" },
+    { period: 7, time: "3:20-4:05", subject: "Data Science Laboratory", faculty: "Mrs. R. Selvanayaki" }
+  ],
+  "Friday": [
+    { period: 1, time: "9:00-9:50", subject: "Digital Principles and Computer Organization", faculty: "Mr. T. Kailasapathi" },
+    { period: 2, time: "9:50-10:40", subject: "Object Oriented Programming", faculty: "Ms. K. Anupriya" },
+    { period: 3, time: "10:55-11:45", subject: "Foundations of Data Science", faculty: "Mrs. R. Selvanayaki" },
+    { period: 4, time: "11:45-12:35", subject: "Data Structures and Algorithms", faculty: "Mrs. V. Vandhana" },
+    { period: 5, time: "1:20-2:15", subject: "Digital Principles and Computer Organization", faculty: "Mr. T. Kailasapathi" },
+    { period: 6, time: "2:15-3:05", subject: "Discrete Mathematics", faculty: "Mrs. P. Lidiya" },
+    { period: 7, time: "3:20-4:05", subject: "Data Structures and Algorithms Laboratory", faculty: "Mrs. V. Vandhana" }
+  ]
+};
+
+const daySelect = document.getElementById('day-select');
+const editTableBody = document.querySelector('#edit-table tbody');
+
+function loadTable(day) {
+  editTableBody.innerHTML = '';
+  timetable[day].forEach((row, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${row.period}</td>
+      <td><input type="text" value="${row.time}" style="width:95px"/></td>
+      <td><input type="text" value="${row.subject}" style="width:180px"/></td>
+      <td><input type="text" value="${row.faculty}" style="width:150px"/></td>
+    `;
+    editTableBody.appendChild(tr);
+  });
+}
+
+daySelect.addEventListener('change', () => loadTable(daySelect.value));
+
+document.getElementById('save-btn').addEventListener('click', () => {
+  const day = daySelect.value;
+  const trs = editTableBody.querySelectorAll('tr');
+  trs.forEach((tr, i) => {
+    timetable[day][i].time = tr.children[1].querySelector('input').value;
+    timetable[day][i].subject = tr.children[2].querySelector('input').value;
+    timetable[day][i].faculty = tr.children[3].querySelector('input').value;
+  });
+  alert("Timetable for " + day + " updated!\n(NOTE: Changes stay for this session only. Refreshing will reset to default.)");
+  loadTable(day); // Optionally re-render
+});
+
+// Initial load
+loadTable(daySelect.value);
+</script>
+</body>
+</html>
